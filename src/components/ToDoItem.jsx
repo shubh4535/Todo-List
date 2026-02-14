@@ -1,9 +1,9 @@
-import React from 'react'
-
-function ToDoItem() {
+function ToDoItem({ task }) {
   return (
-    <div>ToDoItem</div>
-  )
+    <div>
+      <p>{task.text}</p>
+    </div>
+  );
 }
 
-export default ToDoItem
+export default ToDoItem;
