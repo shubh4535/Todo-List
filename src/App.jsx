@@ -46,7 +46,10 @@ function App() {
           />
           <button onClick={addTask}>Add</button>
       </div>
-      <ToDoList tasks = {tasks} />
+      <ToDoList
+          tasks={tasks}
+          toggleComplete={toggleComplete}
+        />
     </div>
   )
 }
