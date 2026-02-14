@@ -1,4 +1,4 @@
-function ToDoItem({ task, toggleComplete, deleteTask }) {
+function ToDoItem({ task, toggleComplete, deleteTask, editTask  }) {
   return (
     <div>
       <p

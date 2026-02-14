@@ -67,6 +67,7 @@ function App() {
         tasks={tasks}
         toggleComplete={toggleComplete}
         deleteTask={deleteTask}
+        editTask={editTask}
       />
     </div>
   );

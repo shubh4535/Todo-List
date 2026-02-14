@@ -1,6 +1,6 @@
 import ToDoItem from "./ToDoItem";
 
-function ToDoList({ tasks, toggleComplete, deleteTask }) {
+function ToDoList({ tasks, toggleComplete, deleteTask, editTask }) {
   return (
     <div>
       {tasks.map((task) => (
@@ -9,6 +9,7 @@ function ToDoList({ tasks, toggleComplete, deleteTask }) {
             task={task}
             toggleComplete={toggleComplete}
             deleteTask={deleteTask}
+            editTask={editTask}
         />
       ))}
     </div>
