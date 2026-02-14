@@ -1,4 +1,4 @@
-function ToDoItem({ task, toggleComplete }) {
+function ToDoItem({ task, toggleComplete, deleteTask }) {
   return (
     <div>
       <p
@@ -10,6 +10,10 @@ function ToDoItem({ task, toggleComplete }) {
       >
         {task.text}
       </p>
+
+      <button onClick={() => deleteTask(task.id)}>
+        Delete
+      </button>
     </div>
   );
 }
