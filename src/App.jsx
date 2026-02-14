@@ -1,57 +1,62 @@
-import React from 'react'
 import { useState } from "react";
-import Header from './components/Header'
-import ToDoItem from './components/ToDoItem'
-import ToDoList from './components/ToDoList'
-
-
+import Header from "./components/Header";
+import ToDoList from "./components/ToDoList";
 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [input, setInput] = useState("");
 
+  // Add Task
   const addTask = () => {
-  if (input.trim() === "") return;
+    if (input.trim() === "") return;
 
-  const newTask = {
-    id: Date.now(),
-    text: input,
-    completed: false,
+    const newTask = {
+      id: Date.now(),
+      text: input,
+      completed: false,
+    };
+
+    setTasks([...tasks, newTask]);
+    setInput("");
   };
 
-  setTasks([...tasks, newTask]);
-  setInput("");
-  };
-  
-  
+  // Toggle Complete
   const toggleComplete = (id) => {
-  setTasks(
-    tasks.map((task) =>
-      task.id === id
-        ? { ...task, completed: !task.completed }
-        : task
-    )
-  );
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
+  };
+
+
+  //Delete task
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
   };
 
   return (
     <div>
       <Header />
-       <div>
-          <input
-            type="text"
-            placeholder="Enter task"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-          <button onClick={addTask}>Add</button>
-      </div>
-      <ToDoList
-          tasks={tasks}
-          toggleComplete={toggleComplete}
+
+      <div>
+        <input
+          type="text"
+          placeholder="Enter task"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
         />
+        <button onClick={addTask}>Add</button>
+      </div>
+
+      <ToDoList
+        tasks={tasks}
+        toggleComplete={toggleComplete}
+      />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
