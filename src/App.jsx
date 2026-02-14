@@ -54,6 +54,7 @@ function App() {
       <ToDoList
         tasks={tasks}
         toggleComplete={toggleComplete}
+        deleteTask={deleteTask}
       />
     </div>
   );
