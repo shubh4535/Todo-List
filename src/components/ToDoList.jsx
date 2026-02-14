@@ -1,10 +1,14 @@
 import ToDoItem from "./ToDoItem";
 
-function ToDoList({ tasks }) {
+function ToDoList({ tasks, toggleComplete }) {
   return (
     <div>
       {tasks.map((task) => (
-        <ToDoItem key={task.id} task={task} />
+        <ToDoItem
+            key={task.id}
+            task={task}
+            toggleComplete={toggleComplete}
+        />
       ))}
     </div>
   );
