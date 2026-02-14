@@ -10,6 +10,20 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [input, setInput] = useState("");
 
+  const addTask = () => {
+  if (input.trim() === "") return;
+
+  const newTask = {
+    id: Date.now(),
+    text: input,
+    completed: false,
+  };
+
+  setTasks([...tasks, newTask]);
+  setInput("");
+  };
+  console.log(tasks);
+
   return (
     <div>
       <Header />
@@ -20,7 +34,7 @@ function App() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
-          <button>Add</button>
+          <button onClick={addTask}>Add</button>
       </div>
       {/* <ToDoItem />
       <ToDoList /> */}
