@@ -37,6 +37,18 @@ function App() {
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
+
+  //Edit task
+  const editTask = (id, newText) => {
+  setTasks(
+    tasks.map((task) =>
+      task.id === id
+        ? { ...task, text: newText }
+        : task
+    )
+  );
+};
+
   return (
     <div>
       <Header />
