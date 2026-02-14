@@ -11,7 +11,7 @@ function ToDoItem({ task, toggleComplete, deleteTask, editTask }) {
   };
 
   return (
-    <div>
+    <div className="task">
       {isEditing ? (
         <>
           <input

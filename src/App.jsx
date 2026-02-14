@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import ToDoList from "./components/ToDoList";
+import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -49,28 +50,28 @@ function App() {
   );
 };
 
-  return (
-    <div>
-      <Header />
+ return (
+  <div className="app">
+    <Header />
 
-      <div>
-        <input
-          type="text"
-          placeholder="Enter task"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-        />
-        <button onClick={addTask}>Add</button>
-      </div>
-
-      <ToDoList
-        tasks={tasks}
-        toggleComplete={toggleComplete}
-        deleteTask={deleteTask}
-        editTask={editTask}
+    <div className="input-section">
+      <input
+        type="text"
+        placeholder="Enter task"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
       />
+      <button onClick={addTask}>Add</button>
     </div>
-  );
+
+    <ToDoList
+      tasks={tasks}
+      toggleComplete={toggleComplete}
+      deleteTask={deleteTask}
+      editTask={editTask}
+    />
+  </div>
+);
 }
 
 export default App;

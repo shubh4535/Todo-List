@@ -2,7 +2,7 @@ import React from 'react'
 
 function Header() {
   return (
-    <div>Header</div>
+    <div><h1>My Todo List App</h1></div>
   )
 }
 
