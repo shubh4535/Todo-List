@@ -22,7 +22,7 @@ function App() {
   setTasks([...tasks, newTask]);
   setInput("");
   };
-  console.log(tasks);
+  
 
   return (
     <div>
@@ -36,7 +36,6 @@ function App() {
           />
           <button onClick={addTask}>Add</button>
       </div>
-      <ToDoItem />
       <ToDoList tasks = {tasks} />
     </div>
   )
