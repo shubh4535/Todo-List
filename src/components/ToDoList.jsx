@@ -1,9 +1,13 @@
-import React from 'react'
+import ToDoItem from "./ToDoItem";
 
-function ToDoList() {
+function ToDoList({ tasks }) {
   return (
-    <div>ToDoList</div>
-  )
+    <div>
+      {tasks.map((task) => (
+        <ToDoItem key={task.id} task={task} />
+      ))}
+    </div>
+  );
 }
 
-export default ToDoList
+export default ToDoList;
