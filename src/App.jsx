@@ -36,8 +36,8 @@ function App() {
           />
           <button onClick={addTask}>Add</button>
       </div>
-      {/* <ToDoItem />
-      <ToDoList /> */}
+      <ToDoItem />
+      <ToDoList tasks = {tasks} />
     </div>
   )
 }
